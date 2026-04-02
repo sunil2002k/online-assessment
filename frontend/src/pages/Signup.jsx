@@ -8,13 +8,15 @@ export default function Signup() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [role, setRole] = useState("");
+  const [error, setError] = useState("");
   const navigate = useNavigate();
 
   const handleSignup = async (e) => {
     e.preventDefault();
+    setError(""); 
 
     if (!fullName || !email || !password || !role) {
-      alert("All fields are required");
+      setError("Please fill in all fields to create your account.");
       return;
     }
 
@@ -28,13 +30,16 @@ export default function Signup() {
 
       navigate("/dashboard");
     } catch (err) {
-      alert(err.response?.data?.message || "Signup failed");
+      setError(err.response?.data?.message || "Signup failed. Please try again.");
     }
   };
 
   return (
     <div className="container">
       <h2>Sign Up</h2>
+
+      {/* 4. Display error message if it exists */}
+      {error && <div className="error-message">{error}</div>}
 
       <form onSubmit={handleSignup}>
         <input
@@ -62,7 +67,6 @@ export default function Signup() {
           <option value="">Select Role</option>
           <option value="buyer">Buyer</option>
           <option value="seller">Seller</option>
-          <option value="mediator">Mediator</option>
         </select>
 
         <button type="submit">Sign Up</button>

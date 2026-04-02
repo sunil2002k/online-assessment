@@ -52,27 +52,52 @@ export default function Dashboard() {
 
   if (!user) return <p>Loading...</p>;
 
-  return (
+return (
    <div className="dashboard">
-  <h2>Dashboard</h2>
 
-  <p><strong>Name:</strong> {user.fullName}</p>
-  <p><strong>Role:</strong> {user.role}</p>
-
-  <button className="logout-btn" onClick={handleLogout}>
-    Logout
-  </button>
-
-  <h3>Properties</h3>
-
-  {properties.map((p) => (
-    <div key={p.id} className="card">
-      {p.name}
-      <button onClick={() => toggleFavourite(p.id)}>
-        {favourites.includes(p.id) ? "Remove ❤️" : "Add ❤️"}
-      </button>
+  {/* Header */}
+  <div className="dashboard-header">
+    <div>
+      <h2>Dashboard</h2>
+      <p><strong>Name:</strong> {user.fullName}</p>
+      <p><strong>Role:</strong> {user.role}</p>
     </div>
-  ))}
-</div>
-  );
+
+    <button className="logout-btn" onClick={handleLogout}>
+      Logout
+    </button>
+  </div>
+    {/* Properties Section */}
+    <h3>All Properties</h3>
+
+    {properties.map((p) => (
+      <div key={p.id} className="card">
+        {p.name}
+        <button onClick={() => toggleFavourite(p.id)}>
+          {favourites.includes(p.id) ? "Remove ❤️" : "Add ❤️"}
+        </button>
+      </div>
+    ))}
+
+    {/* Favourites Section */}
+    <h3 style={{ marginTop: "30px" }}>My Favourites ❤️</h3>
+
+    {favourites.length === 0 ? (
+      <p>No favourites yet</p>
+    ) : (
+      favourites.map((id) => {
+        const property = properties.find((p) => p.id === id);
+
+        return (
+          <div key={id} className="card">
+            {property ? property.name : `Property ${id}`}
+            <button onClick={() => toggleFavourite(id)}>
+              Remove ❌
+            </button>
+          </div>
+        );
+      })
+    )}
+  </div>
+);
 }
