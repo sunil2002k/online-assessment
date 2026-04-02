@@ -74,7 +74,7 @@ return (
       <div key={p.id} className="card">
         {p.name}
         <button onClick={() => toggleFavourite(p.id)}>
-          {favourites.includes(p.id) ? "Remove ❤️" : "Add ❤️"}
+          {favourites.includes(p.id) ? "Remove ❌" : "Add ❤️"}
         </button>
       </div>
     ))}
